@@ -471,7 +471,7 @@
       <artifactId>mockito-junit-jupiter</artifactId>
       <groupId>org.mockito</groupId>
       <scope>test</scope>
-      <version>5.24.0</version>
+      <version>5.25.0</version>
     </dependency>
   </dependencies>
   <build>
