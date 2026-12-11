@@ -119,6 +119,22 @@ public class StylePaneTest {
 
     }
 
+    @Test
+    public void ignoresNullAndUnknownStyle() {
+
+        givenSource();
+        givenSelectedFont();
+        FontFamily family = anyExistingFontFamily();
+        givenFontFamily(family.getName());
+
+        whenStateChanged();
+        stylePane.setSelectedStyle(null);
+        stylePane.setSelectedStyle(new Font("no-such-style-name", Font.PLAIN, 12));
+
+        org.junit.jupiter.api.Assertions.assertNull(stylePane.getSelectedStyle());
+
+    }
+
     private void givenListSelectionListener() {
         stylePane.addListSelectionListener(listSelectionListener);
     }
