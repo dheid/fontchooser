@@ -103,6 +103,22 @@ public class StylePaneTest {
 
     }
 
+    @Test
+    public void selectsStyleOfDifferentlySizedFont() {
+
+        givenSource();
+        givenSelectedFont();
+        FontFamily family = anyExistingFontFamily();
+        givenFontFamily(family.getName());
+
+        whenStateChanged();
+        Font style = family.getStyles().iterator().next();
+        stylePane.setSelectedStyle(style.deriveFont(Font.BOLD, 20f));
+
+        org.junit.jupiter.api.Assertions.assertEquals(style, stylePane.getSelectedStyle());
+
+    }
+
     private void givenListSelectionListener() {
         stylePane.addListSelectionListener(listSelectionListener);
     }

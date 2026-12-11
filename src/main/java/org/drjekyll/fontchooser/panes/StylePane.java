@@ -47,7 +47,17 @@ public class StylePane extends JScrollPane implements ChangeListener {
     }
 
     public void setSelectedStyle(Font font) {
-        styleList.setSelectedValue(font, true);
+        if (font == null) {
+            return;
+        }
+        // List entries differ from the selected font in size/style, so match by font name
+        for (int i = 0; i < styleListModel.size(); i++) {
+            if (styleListModel.get(i).getName().equalsIgnoreCase(font.getName())) {
+                styleList.setSelectedIndex(i);
+                styleList.ensureIndexIsVisible(i);
+                return;
+            }
+        }
     }
 
     public Font getSelectedStyle() {
